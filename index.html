@@ -55,6 +55,91 @@
   .ghost{background:transparent;border:1px solid rgba(234,234,234,.18);color:#cfcfe1}
   .btn:hover{filter:brightness(1.08)}
   footer{margin-top:16px;text-align:center;opacity:.6;font-size:12px}
+  .partners{
+    margin-top:28px;
+    padding-top:20px;
+    border-top:1px solid rgba(124,58,237,.25);
+    text-align:center;
+  }
+  .partners .partner-btns{
+    display:block;
+    width:100%;
+    margin-top:12px;
+  }
+  .partners .partner-btns .btn{
+    width:100%;
+    margin:0;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(124,58,237,.18);
+  }
+  .partner-wiolly{
+    background:#a855f7;
+    color:#fff;
+  }
+  .partner-wiolly:hover{ filter:brightness(1.08); }
+
+  .card{
+    position:relative;
+    z-index:1;
+    width:100%; max-width:460px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(124,58,237,.25);
+    border-radius:20px;
+    padding:28px 22px;
+    box-shadow:0 10px 30px rgba(124,58,237,.12), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:-14px;
+    border-radius:26px;
+    z-index:-1;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(124,58,237,.25), transparent),
+      var(--bg);
+    box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+
+  :root{
+    --bg:#0b0b0f; --fg:#eaeaea; --vio:#7c3aed;
+    --sticker-url: url("3d_print.png");
+  }
+
+  body::after{
+    content:"";
+    position:fixed; inset:0;
+    z-index:0; pointer-events:none;
+
+    --cell: clamp(28px, 4vw, 48px);
+
+    background-image: var(--sticker-url);
+    background-repeat: repeat;
+    background-size: var(--cell) var(--cell);
+
+    -webkit-mask: repeating-conic-gradient(#000 0 25%, transparent 0 50%)
+                  0 0 / calc(var(--cell)*2) calc(var(--cell)*2);
+            mask: repeating-conic-gradient(#000 0 25%, transparent 0 50%)
+                  0 0 / calc(var(--cell)*2) calc(var(--cell)*2);
+
+    opacity:.14;
+    filter: grayscale(1) brightness(.9) sepia(1) hue-rotate(265deg) saturate(1.25);
+    mix-blend-mode: overlay;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    z-index:0; pointer-events:none;
+    background: #6d28d9;
+    opacity:.12;
+    mix-blend-mode: screen;
+  }
+
+  @media (max-width: 420px){
+    body::after{ --cell: clamp(22px, 6vw, 30px); opacity:.18; }
+    body::before{ opacity:.16; }
+  }
 </style>
 </head><body>
   <main class="card" role="main">
@@ -109,6 +194,16 @@
       <a class="btn ozon"  href="https://www.ozon.ru/seller/nightprint-2713316/?miniapp=seller_2713316">🛒 Ozon — наш магазин</a>
       <a class="btn wb"    href="https://www.wildberries.ru/seller/250036645">💜 Wildberries — наш магазин</a>
     </nav>
+    <section class="partners" aria-labelledby="partners-title">
+      <h2 id="partners-title">Наши партнёры</h2>
+      <nav class="btns partner-btns" aria-label="Ссылки партнёров">
+        <a class="btn partner-wiolly"
+          href="https://www.wildberries.ru/seller/250002701"
+          target="_blank" rel="noopener">
+          💝 Wiolly — подарочные наборы
+        </a>
+      </nav>
+    </section>
     <footer>Спасибо, что выбираете NightPrint©</footer>
   </main>
 </body></html>
