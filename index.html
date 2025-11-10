@@ -2,8 +2,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NightPrint — контакты</title>
 <style>
-  :root{--bg:#0b0b0f;--fg:#eaeaea;--vio:#7c3aed;}
-  *{box-sizing:border-box} html,body{height:100%}
+  :root{--bg:#0b0b0f;--fg:#bd9797;--vio:#7c3aed;--btns-x: 22px;}
+  *{box-sizing:border-box}
+  html, body { 
+    width:100%;
+    min-height:100dvh;
+    overflow-x:hidden;
+    overflow-y:auto;
+  }
   p.sub {
     opacity: .9;
     text-align: center;
@@ -11,7 +17,7 @@
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.2px;
-    }
+  }
   body{
     margin:0;
     min-height: 100svh;
@@ -19,13 +25,17 @@
     background:radial-gradient(1200px 600px at 50% -10%,rgba(124,58,237,.25),transparent),var(--bg);
     color:var(--fg);
     font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-    display:flex;align-items:center;justify-content:center;
+    display:block;
+    padding: 0 clamp(16px, 4vw, 24px);
+    flex-direction: column;
+    align-items:center;
+    justify-content:flex-start;;
     padding-top: calc(24px + env(safe-area-inset-top));
     padding-right: calc(24px + env(safe-area-inset-right));
     padding-bottom: calc(32px + env(safe-area-inset-bottom) + 28px);
     padding-left: calc(24px + env(safe-area-inset-left));
   }
-  .brand{display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:18px}
+  .brand{display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:18px;margin-top:18px}
   .dot{width:10px;height:10px;border-radius:50%;background:var(--vio);box-shadow:0 0 20px rgba(124,58,237,.6)}
   h1{font-size:20px;line-height:1.2;margin:0;text-align:center}
   .logo-box{
@@ -39,7 +49,7 @@
     width:100%;
     height:auto;
   }
-  .btns{display:flex;flex-direction:column;gap:12px}
+  .btns{display:flex;flex-direction:column;gap:12px;padding-inline: var(--btns-x);}
   .btn{
     display:block;width:100%;text-decoration:none;text-align:center;
     padding:14px 16px;border-radius:14px;font-weight:600;letter-spacing:.2px;
@@ -51,24 +61,30 @@
   .wb{background:#8b5cf6;color:#fff}
   .ghost{background:transparent;border:1px solid rgba(234,234,234,.18);color:#cfcfe1}
   .btn:hover{filter:brightness(1.08)}
-  footer{margin-top:16px;text-align:center;opacity:.6;font-size:12px}
   .partners{
+    position: relative;
+    margin:28px 0 0;
+    background:#0b0b0f;
+    border-top:1px solid rgba(124,58,237,.25);
+    border-bottom-left-radius:20px;
+    border-bottom-right-radius:20px;
     margin-top:28px;
     padding-top:20px;
-    border-top:1px solid rgba(124,58,237,.25);
     text-align:center;
   }
-  .partners .partner-btns{
-    display:block;
-    width:100%;
-    margin-top:12px;
+  .partners h2{
+    margin:0 0 16px;
+    text-align:center;
   }
+  .partners .partner-btns{ width:100%; margin-top:12px; align-items: center;}
   .partners .partner-btns .btn{
-    width:100%;
+    width: 100%;
+    box-sizing: border-box;
     margin:0;
     border-radius:14px;
     box-shadow:0 6px 18px rgba(124,58,237,.18);
   }
+
   .partner-wiolly{
     background:#a855f7;
     color:#fff;
@@ -78,27 +94,23 @@
   .card{
     position:relative;
     z-index:1;
-    width:100%; max-width:460px;
+    width:100%;
+    max-width:460px;
+    margin: clamp(16px, 6vh, 32px) auto calc(24px + env(safe-area-inset-bottom));
     background:rgba(255,255,255,.04);
     border:1px solid rgba(124,58,237,.25);
     border-radius:20px;
-    padding:28px 22px;
     box-shadow:0 10px 30px rgba(124,58,237,.12), inset 0 1px 0 rgba(255,255,255,.06);
-    margin: auto;
-    max-height: calc(
-      100svh
-      - env(safe-area-inset-top)
-      - env(safe-area-inset-bottom)
-      - 48px
-    );
-    max-height: calc(
-      100vh
-      - constant(safe-area-inset-top)
-      - constant(safe-area-inset-bottom)
-      - 48px
-    );
-    overflow:auto;
+    overflow:hidden;
+  }
+
+  .card-scroll{
+    padding: 32px var(--btns-x) 48px;
+    max-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 48px);
+    overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
+    align-items: center;
   }
 
   .card::after{
@@ -111,7 +123,7 @@
   .card::before{
     content:"";
     position:absolute;
-    inset:-14px;
+    inset:-1px;
     border-radius:26px;
     z-index:-1;
     background:
@@ -153,6 +165,13 @@
     background: #6d28d9;
     opacity:.12;
     mix-blend-mode: screen;
+  }
+
+  footer{
+    margin:14px 0 0;
+    text-align:center;
+    opacity:.6;
+    font-size:12px;
   }
 
   @media (max-width: 420px){
